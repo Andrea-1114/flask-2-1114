@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <a href="/">Inicio</a>
+<a href="/H2O">Acerca</a>
+<a href="/contac">Contacto</a>
+
+
+
+    <ul>
+  {% for recurso in recursos %}
+    <li>{{ recurso }}</li>
+  {% endfor %}
+</ul>
+<p>Explicacion corta del flujo:
+   `lista en Python -> render_template -> bucle Jinja -> HTML final en navegador`.</p>
+
+<br>
+<p>`lista en Python → render_template → bucle Jinja → HTML final en navegador`: la lista se envía desde Python a `render_template`,
+     luego Jinja recorre los datos con un bucle en la plantilla HTML y finalmente el navegador muestra el contenido generado al usuario.
+</p>
+</body>
+</html>

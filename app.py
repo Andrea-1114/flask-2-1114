@@ -11,8 +11,50 @@ app = Flask(__name__)
 # esta funcion y devuelve la pagina `index.html`.
 @app.route("/")
 def inicio():
+
+    titulo = "Panel de inicio"
+    usuario = "Andrea"
+    mensaje = "Bienvenida a Flask"
     # `render_template` busca archivos dentro de la carpeta `templates`.
-    return render_template("index.html")
+    return render_template("index.html",
+                            titulo=titulo,
+    usuario=usuario,
+    mensaje=mensaje)
+
+
+
+
+
+
+@app.route("/contac")
+def contac():
+    # `render_template` busca archivos dentro de la carpeta `templates`.
+    return render_template("contac.html")
+
+
+@app.route("/hello")
+def hello():
+    # `render_template` busca archivos dentro de la carpeta `templates`.
+    return render_template("hello.html")
+
+
+@app.route("/H2O")
+def H2O():
+    # `render_template` busca archivos dentro de la carpeta `templates`.
+    return render_template("H2O.html")
+
+@app.route("/recursos")
+def recursos():
+    recursos = [
+    "Entorno virtual",
+    "Rutas en Flask",
+    "Plantillas HTML",
+    "Variables con Jinja"
+]
+    return render_template("recursos.html", recursos=recursos)
+
+
+
 # Este bloque se ejecuta solo si corremos `python app.py` desde la terminal.
 if __name__ == "__main__":
     # `debug=True` sirve en desarrollo porque reinicia el servidor

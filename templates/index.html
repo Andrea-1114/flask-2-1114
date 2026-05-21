@@ -3,34 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clase Flask 1114</title>
+    <title>{{titulo}}</title>
   </head>
   <body>
-    <!--
-      Esta pagina es muy simple a proposito.
-      La idea es que el alumno pueda leerla sin perderse.
-    -->
+    <h1>{{usuario}}</h1>
 
-    <h1>Bienvenidos a la clase del profe Henry by Kyrbot</h1>
 
+    <p>{{mensaje}}</p>
+
+
+    <a href="/">Inicio</a>
+<a href="/H2O">Acerca</a>
+<a href="/contac">Contacto</a>
+<a href="/recursos">Recursos</a>
+
+<P>LAS 3 VARIABLES QUE USE:
+    <p>titulo,usuario, mensaje</p>
+
+<p>en title, h1 , p </p>
+</P>
+
+    <hr>
+
+    1. ¿Qué problema concreto resuelve el entorno virtual?
     <p>
-      Si estas viendo esto, ya diste un primer paso en programacion: tu
-      aplicacion esta corriendo y Flask pudo mostrar una pagina HTML.
+   el conflicto de dependencias. Sin un entorno virtual, todas las librerías se instalan en una sola carpeta global
     </p>
-
+        2. Diferencia entre instalar Flask globalmente vs. en .venv
     <p>
-      Hoy empezamos simple, pero con una idea poderosa: cada gran programa
-      arranca con una primera linea de codigo. Este puede ser el comienzo de
-      algo enorme.
+   Globalmente: Flask queda disponible para cualquier script en tu computadora. Esto parece cómodo, pero es arriesgado: si actualizas Flask para un proyecto nuevo, podrías dejar de hacer funcionar tus proyectos viejos.
+
+    En .venv: Flask vive solo dentro de la carpeta de ese proyecto específico. Esto garantiza reproducibilidad; cualquier persona que clone tu proyecto instalará exactamente la misma versión que tú usaste.
     </p>
-
-    <hr />
-
-    <p>Primer objetivo cumplido: crear el entorno y levantar el servidor.</p>
-
+        3. ¿Por qué requirements.txt es parte del proyecto y no de la máquina?
     <p>
-      Ahora este proyecto empieza a convertirse en un Mini Portal de Clase
-      Flask. En la tarea 3 vas a crear nuevas paginas y conectarlas con rutas.
+   Porque es la receta de construcción del entorno. Tu máquina personal es única, pero el código debe ser portátil.
+    Al incluir requirements.txt en el repositorio (Git)
     </p>
+        4. ¿Qué archivo actúa como punto de entrada en python app.py y por qué?
+    <p>
+   El punto de entrada es el archivo app.py.
+    Se le llama así porque es el archivo que le pasas directamente al intérprete de Python para que comience la ejecución. Es el encargado de inicializar la aplicación Flask, configurar las rutas y arrancar el servidor web.
+    </p>
+       5. Relación entre /, inicio() e index.html
+    <p>
+   /: Es la URL o ruta que el usuario escribe en el navegador (la raíz).
+
+    inicio(): Es la función de Python (view function) que Flask "dispara" cuando alguien entra a esa ruta.
+
+    templates/index.html: Es el resultado que la función inicio() decide enviar al usuario (usualmente mediante render_template()).
+    </p>
+        6. Evidencia en la terminal de que el servidor arrancó
+    <p>
+   La dirección IP local (127.0.0.1 o localhost).
+
+    El puerto (por defecto el 5000).
+    </p>
+        7. ¿Qué demuestra que el navegador cambie al modificar el HTML?
+    <p>
+    El Backend (Python/Flask) está escuchando peticiones, procesando la lógica y "sirviendo" el archivo correcto.
+
+    El Frontend (HTML en el navegador) es simplemente la representación visual de lo que el servidor le entrega.
+    </p>
+    <hr>
+        <p>TAREA 2
+  <br>
+  <br>
+  1¿Qué cambia en la plantilla cuando los datos llegan desde `app.py` en lugar de estar escritos directamente en el HTML?
+  <br>
+  Cuando los datos llegan desde `app.py` en Flask, la plantilla HTML deja de tener información fija y pasa a usar variables dinámicas de Jinja como `{{ nombre }}` o `{{ edad }}`, 
+  permitiendo que el contenido cambie según los datos enviados desde `app.py` sin modificar el HTML directamente.
+</p>
+
+<br>
+<p>2. ¿Qué ventaja tiene separar la lógica en Python de la presentación en la plantilla?
+<br>
+Separar la lógica en Python de la presentación en la plantilla permite que el código sea más ordenado, reutilizable y fácil de mantener, 
+porque `app.py` se encarga del procesamiento y manejo de datos, mientras que la plantilla HTML solo muestra la información al usuario.
+</p>
+
+<br>
+<p>3. ¿Qué pasa si una variable no se envía desde `render_template`, pero se intenta mostrar en `index.html`?
+<br>
+Si una variable no se envía desde `render_template` pero se intenta mostrar en `index.html`, 
+Jinja normalmente la mostrará vacía o puede generar un error dependiendo de la configuración de la aplicación.
+</p>
+
+
+
   </body>
 </html>
