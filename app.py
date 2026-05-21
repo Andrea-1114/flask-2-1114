@@ -29,7 +29,7 @@ def inicio():
 @app.route("/contac")
 def contac():
     # `render_template` busca archivos dentro de la carpeta `templates`.
-    return render_template("contac.html")
+    return render_template("template/contac.html")
 
 
 @app.route("/hello")
@@ -38,10 +38,15 @@ def hello():
     return render_template("hello.html")
 
 
-@app.route("/H2O")
-def H2O():
+@app.route("/ACERCA")
+def acerca():
+
+    return render_template("template/ACERCA.html")
+
+@app.route("/hola")
+def hola():
     # `render_template` busca archivos dentro de la carpeta `templates`.
-    return render_template("H2O.html")
+    return render_template("hola.html")
 
 @app.route("/recursos")
 def recursos():
